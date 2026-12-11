@@ -12,6 +12,7 @@
     "node": ">=20.0.0"
   },
   "dependencies": {
+    "babylovegrowth-next-js-blog": "^0.2.5",
     "next": "^16.4.0",
     "nodemailer": "^10.0.16",
     "react": "^19.3.0",
