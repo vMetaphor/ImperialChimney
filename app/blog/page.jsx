@@ -27,7 +27,16 @@ export const metadata = {
 
 export default async function BlogIndexPage({ searchParams }) {
   const { page } = await searchParams;
-  const articles = await blog.getAllArticles();
+  // A blog API problem (missing key, 401, rate limit) should not take the
+  // page down. Show a short notice and log the reason for the Vercel logs.
+  let articles = [];
+  let loadFailed = false;
+  try {
+    articles = await blog.getAllArticles();
+  } catch (error) {
+    loadFailed = true;
+    console.error("[blog] Could not load articles:", error?.message || error);
+  }
   const { items, info } = paginate(articles, parsePage(page));
 
   return (
@@ -45,7 +54,9 @@ export default async function BlogIndexPage({ searchParams }) {
 
       <section className="section">
         <div className="container">
-          {items.length === 0 ? (
+          {loadFailed ? (
+            <p>Articles are temporarily unavailable. Please check back shortly.</p>
+          ) : items.length === 0 ? (
             <p>No articles have been published yet.</p>
           ) : (
             <div className="grid blog-grid">

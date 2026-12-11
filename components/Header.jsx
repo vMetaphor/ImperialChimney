@@ -9,8 +9,14 @@ const navItems = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/service-areas", label: "Service Areas" },
-  { href: "/projects", label: "Projects" },
-  { href: "/blog", label: "Blog" },
+  {
+    href: "/projects",
+    label: "Projects",
+    children: [
+      { href: "/projects", label: "Project Spotlights" },
+      { href: "/blog", label: "Blog" }
+    ]
+  },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" }
 ];
@@ -28,6 +34,9 @@ export default function Header() {
     }
     return pathname.startsWith(href);
   };
+
+  const isItemActive = (item) =>
+    item.children ? item.children.some((child) => isActive(child.href)) : isActive(item.href);
 
   const handleToggle = () => {
     if (typeof document === "undefined") return;
@@ -59,12 +68,35 @@ export default function Header() {
         <nav className="main-nav">
           <ul>
             {navItems.map((item) => {
-              const active = isActive(item.href);
+              const active = isItemActive(item);
+              const classes = [active ? "active" : "", item.children ? "has-submenu" : ""]
+                .filter(Boolean)
+                .join(" ");
               return (
-                <li key={item.href} className={active ? "active" : ""}>
-                  <Link href={item.href} aria-current={active ? "page" : undefined}>
+                <li key={item.href} className={classes || undefined}>
+                  <Link
+                    href={item.href}
+                    aria-current={active && !item.children ? "page" : undefined}
+                  >
                     {item.label}
                   </Link>
+                  {item.children ? (
+                    <ul className="nav-submenu" aria-label={`${item.label} menu`}>
+                      {item.children.map((child) => {
+                        const childActive = isActive(child.href);
+                        return (
+                          <li key={child.href} className={childActive ? "active" : undefined}>
+                            <Link
+                              href={child.href}
+                              aria-current={childActive ? "page" : undefined}
+                            >
+                              {child.label}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  ) : null}
                 </li>
               );
             })}

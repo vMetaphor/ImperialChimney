@@ -3323,3 +3323,121 @@ a.service-area-tag:hover {
 }
 .text-photo a:hover { color: var(--color-primary, #e25b1a); }
 .call-band .hero-actions .text-photo { flex-basis: 100%; }
+
+
+/* Header dropdown (Projects > Project Spotlights, Blog).
+   Desktop: opens on hover or keyboard focus. Mobile menu: shown inline,
+   indented under its parent. Kept at the end of the file so it wins over
+   the generic `.main-nav ul` rules in the responsive blocks above. */
+.main-nav li.has-submenu {
+    position: relative;
+}
+
+.main-nav li.has-submenu > a {
+    padding-right: 0.95rem;
+}
+
+.main-nav li.has-submenu > a::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0.45em;
+    width: 0.35rem;
+    height: 0.35rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    opacity: 0.8;
+}
+
+.main-nav ul.nav-submenu {
+    position: absolute;
+    top: 100%;
+    left: -1rem;
+    z-index: 50;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    min-width: 13rem;
+    margin: 0;
+    padding: 0.5rem 0;
+    font-size: 0.95rem;
+    list-style: none;
+    background-color: var(--color-dark);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.6rem;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* Invisible bridge so the menu stays open while the pointer crosses the gap. */
+.main-nav li.has-submenu::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 0.6rem;
+}
+
+.main-nav li.has-submenu:hover > ul.nav-submenu,
+.main-nav li.has-submenu:focus-within > ul.nav-submenu {
+    display: flex;
+    margin-top: 0.6rem;
+}
+
+.main-nav ul.nav-submenu a {
+    display: block;
+    padding: 0.55rem 1rem;
+    white-space: nowrap;
+}
+
+.main-nav ul.nav-submenu a::after {
+    display: none;
+}
+
+.main-nav ul.nav-submenu a:hover,
+.main-nav ul.nav-submenu li.active a {
+    color: #ff8a00;
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    .main-nav li.has-submenu {
+        text-align: center;
+    }
+
+    .main-nav li.has-submenu > a {
+        padding-right: 0;
+    }
+
+    .main-nav li.has-submenu > a::before,
+    .main-nav li.has-submenu::after {
+        display: none;
+    }
+
+    .main-nav ul.nav-submenu,
+    .main-nav li.has-submenu:hover > ul.nav-submenu,
+    .main-nav li.has-submenu:focus-within > ul.nav-submenu {
+        position: static;
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        margin: 0.35rem 0 0;
+        padding: 0;
+        font-size: 0.85rem;
+        background: none;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .main-nav ul.nav-submenu a {
+        padding: 0.3rem 0.75rem;
+        opacity: 0.75;
+    }
+
+    .main-nav ul.nav-submenu li.active a {
+        opacity: 1;
+    }
+}
