@@ -9,3 +9,6 @@ node_modules
 # Local dev-server scratch output
 .dev-server.log
 .dev-server.err.log
+
+# Blog drafts that have not passed npm run blog:check yet
+content/blog/_drafts/

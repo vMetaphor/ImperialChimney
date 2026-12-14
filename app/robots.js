@@ -6,6 +6,6 @@ export default function robots() {
       userAgent: "*",
       allow: "/"
     },
-    sitemap: `${siteConfig.url}/sitemap.xml`
+    sitemap: [`${siteConfig.url}/sitemap.xml`, `${siteConfig.url}/blog/sitemap.xml`]
   };
 }

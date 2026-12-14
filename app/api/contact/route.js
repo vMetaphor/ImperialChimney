@@ -6,6 +6,7 @@ import {
 } from "../../../lib/contactSpamChecks";
 import { buildEstimateEmail } from "../../../lib/estimateEmail";
 import { siteConfig } from "../../../lib/seo";
+import { sendTelegramAlert } from "../../../lib/telegramAlert";
 
 // Email and message are intentionally NOT required: a homeowner only has to
 // leave a name, a phone number, and the service they need. Fewer required
@@ -130,6 +131,10 @@ export async function POST(request) {
     );
     return Response.redirect(new URL("/contact?sent=1", request.url), 303);
   }
+
+  // Phone alert first, so a lead still reaches Nick if the email step fails.
+  // Never throws and gives up after 5s.
+  await sendTelegramAlert({ first, last, phone, email, service, message });
 
   const smtpHost = process.env.SMTP_HOST || "";
   const smtpUser = process.env.SMTP_USER || "";
