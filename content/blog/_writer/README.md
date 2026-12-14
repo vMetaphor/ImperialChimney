@@ -9,11 +9,12 @@ next deploy of `main`. This folder holds what the writer works from:
 | `brief.md` | The writing rules every article follows. |
 | `business-facts.md` | The only facts the writer may state about the company. Keep it current. |
 | `photos.json` | The real job photos an article may use, with their alt text. |
+| `daily-task.md` | The instructions the daily scheduled task follows. |
 
 ## The daily article
 
-A Claude Code scheduled task runs each morning on the user's Claude
-subscription, so there is no per-article bill. It:
+A Claude Code cloud scheduled task runs each morning on your Claude
+subscription, so there is no per-article bill. It follows `daily-task.md`:
 
 1. runs `npm run blog:context`, which prints the brief, the facts, today's
    keyword, and the pages and photos to choose from;
@@ -31,7 +32,7 @@ uses a photo not in `photos.json`, or cites a page that doesn't open.
 - **Different keywords:** edit `topics.json`. Order and dates are yours to
   change. The writer takes the oldest `scheduled` keyword whose date has
   arrived.
-- **Pause the blog:** turn the scheduled task off at claude.ai/code/scheduled.
+- **Pause the blog:** turn the scheduled task off at https://claude.ai/code/routines.
 - **Take an article down:** set `"published": false` in its file, or delete the
   file.
 - **Write one on demand through the API instead:** `npm run blog:write`. It
