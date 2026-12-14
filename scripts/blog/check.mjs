@@ -29,6 +29,7 @@
 // problem is printed and the exit code is 1: fix the draft and run it again.
 import fs from "node:fs";
 import path from "node:path";
+import { slugify } from "../../lib/blogStore.mjs";
 import {
   businessContext,
   findProblems,
@@ -53,6 +54,7 @@ function printContext() {
 
 ${next ? `"${next.keyword}" (scheduled ${next.date})${next.local ? ". This is a local keyword: the article is about this service in that area, for people there." : ""}` : `None: no keyword is due on ${today}.`}
 Keywords due: ${due.length}. Still scheduled in total: ${left}.
+${due.length > 1 ? `All due keywords, oldest first (take the first one that has no blog/ branch yet):\n${due.map((topic) => `- "${topic.keyword}" (${topic.date}), branch blog/${slugify(topic.keyword)}`).join("\n")}` : next ? `Branch for it: blog/${slugify(next.keyword)}` : ""}
 
 # The brief
 

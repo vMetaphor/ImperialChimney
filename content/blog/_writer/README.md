@@ -16,12 +16,20 @@ next deploy of `main`. This folder holds what the writer works from:
 A Claude Code cloud scheduled task runs each morning on your Claude
 subscription, so there is no per-article bill. It follows `daily-task.md`:
 
-1. runs `npm run blog:context`, which prints the brief, the facts, today's
-   keyword, and the pages and photos to choose from;
-2. researches the keyword and writes a draft to `content/blog/_drafts/`;
-3. runs `npm run blog:check -- <draft>` until it passes;
-4. builds the site, then commits and pushes the new article;
-5. adds more keywords to `topics.json` when fewer than 7 are left.
+1. runs `npm run blog:context`, which prints the brief, the facts, the due
+   keywords, and the pages and photos to choose from;
+2. takes the oldest due keyword that isn't already waiting in a pull request;
+3. researches the keyword and writes a draft to `content/blog/_drafts/`;
+4. runs `npm run blog:check -- <draft>` until it passes;
+5. builds the site, then opens a pull request titled `Blog: <title>` on the
+   branch `blog/<keyword>`;
+6. adds more keywords to `topics.json` when fewer than 7 are left.
+
+Nothing goes live until you merge the pull request. Read the article in the
+pull request's "Files changed" tab, or open the Vercel preview link the pull
+request gets. Merge to publish it. To reject it, close the pull request: the
+keyword is then skipped. To have it written again, also delete its `blog/`
+branch.
 
 `npm run blog:check` will not publish an article that is too short, is
 missing its TL;DR, FAQ or Sources, links to a page the site doesn't have,
