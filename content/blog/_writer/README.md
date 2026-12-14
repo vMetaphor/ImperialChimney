@@ -1,0 +1,39 @@
+# How the blog gets its articles
+
+Articles are Markdown files in `content/blog/`. A new file goes live with the
+next deploy of `main`. This folder holds what the writer works from:
+
+| File | What it is |
+| --- | --- |
+| `topics.json` | The keyword calendar: one keyword per day, `scheduled` until written, then `published` with the article's slug. |
+| `brief.md` | The writing rules every article follows. |
+| `business-facts.md` | The only facts the writer may state about the company. Keep it current. |
+| `photos.json` | The real job photos an article may use, with their alt text. |
+
+## The daily article
+
+A Claude Code scheduled task runs each morning on the user's Claude
+subscription, so there is no per-article bill. It:
+
+1. runs `npm run blog:context`, which prints the brief, the facts, today's
+   keyword, and the pages and photos to choose from;
+2. researches the keyword and writes a draft to `content/blog/_drafts/`;
+3. runs `npm run blog:check -- <draft>` until it passes;
+4. builds the site, then commits and pushes the new article;
+5. adds more keywords to `topics.json` when fewer than 7 are left.
+
+`npm run blog:check` will not publish an article that is too short, is
+missing its TL;DR, FAQ or Sources, links to a page the site doesn't have,
+uses a photo not in `photos.json`, or cites a page that doesn't open.
+
+## Changing things
+
+- **Different keywords:** edit `topics.json`. Order and dates are yours to
+  change. The writer takes the oldest `scheduled` keyword whose date has
+  arrived.
+- **Pause the blog:** turn the scheduled task off at claude.ai/code/scheduled.
+- **Take an article down:** set `"published": false` in its file, or delete the
+  file.
+- **Write one on demand through the API instead:** `npm run blog:write`. It
+  needs `ANTHROPIC_API_KEY` in `.env.local` and costs about $1 to $3 an
+  article.

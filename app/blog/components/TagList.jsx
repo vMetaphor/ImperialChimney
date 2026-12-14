@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { slugify } from "babylovegrowth-next-js-blog";
 import { BLOG_BASE_PATH } from "../constants";
+import { slugify } from "../lib/blog-client";
 
 export default function TagList({ keywords }) {
   const unique = Array.from(

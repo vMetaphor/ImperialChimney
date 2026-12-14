@@ -2,10 +2,6 @@ import { BLOG_BASE_PATH, SITE_URL } from "../constants";
 import { blog } from "../lib/blog-client";
 
 export const revalidate = 3600;
-// Not prerendered at build: a blog API outage or rate limit must never fail a
-// deploy of the whole site. The article list is still fetched through the
-// client's one-hour data cache, and the CDN caches the response (s-maxage).
-export const dynamic = "force-dynamic";
 
 function escapeXml(value) {
   return value
@@ -17,7 +13,7 @@ function escapeXml(value) {
 }
 
 export async function GET() {
-  const entries = await blog.getSitemapEntries();
+  const entries = await blog.getAllArticles();
 
   const urls = entries
     .map((entry) => {

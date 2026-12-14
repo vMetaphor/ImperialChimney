@@ -8,9 +8,9 @@ import { paginate, parsePage } from "../../pagination";
 
 export const revalidate = 3600;
 
-// Rendered on first visit, not at build time (API rate limit).
 export async function generateStaticParams() {
-  return [];
+  const slugs = await blog.getTagSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {

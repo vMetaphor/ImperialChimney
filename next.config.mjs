@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // The blog reads content/blog/*.md from disk. Pages that render on the server
+  // (the paginated index, tag pages) need those files shipped with them.
+  outputFileTracingIncludes: {
+    "/blog": ["./content/blog/*.md"],
+    "/blog/**": ["./content/blog/*.md"]
+  },
   async redirects() {
     return [
       // The Douglassville post was retitled: it had been published as a chimney

@@ -2,8 +2,7 @@ import Link from "next/link";
 import { BLOG_BASE_PATH } from "../constants";
 import { formatDate } from "../format";
 
-// Plain <img>: hero images live on the article host, so this avoids opening
-// the Next image optimizer to every remote hostname.
+// Plain <img>, like the article body: hero images are files under /public.
 export default function ArticleCard({ article }) {
   const href = `${BLOG_BASE_PATH}/${article.slug}`;
   return (

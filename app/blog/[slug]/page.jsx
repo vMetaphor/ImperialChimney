@@ -1,29 +1,37 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CallBand from "../../../components/CallBand";
-import { sharedOpenGraph } from "../../../lib/seo";
+import SeoJsonLd from "../../../components/SeoJsonLd";
+import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  sharedOpenGraph
+} from "../../../lib/seo";
 import TagList from "../components/TagList";
 import { BLOG_BASE_PATH, SITE_URL } from "../constants";
 import { formatDate } from "../format";
 import { blog } from "../lib/blog-client";
 
+// Articles are files in the repo, so every one is prebuilt. The hourly
+// revalidate only matters for an article committed with a publish date in the
+// future: it appears once that time has passed.
 export const revalidate = 3600;
 
-// Nothing is prebuilt: fetching every article at build time would exceed the
-// API rate limit. Each article renders on first visit and stays cached.
 export async function generateStaticParams() {
-  return [];
+  const articles = await blog.getAllArticles();
+  return articles.map((article) => ({ slug: article.slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const article = await blog.getArticleBySlug(slug);
-  if (!article || !article.published) {
+  if (!article) {
     return {};
   }
   const canonical = `${SITE_URL}${BLOG_BASE_PATH}/${article.slug}`;
   const images = article.hero_image_url
-    ? [{ url: article.hero_image_url, alt: article.title }]
+    ? [{ url: article.hero_image_url, alt: article.hero_image_alt || article.title }]
     : sharedOpenGraph.images;
   return {
     title: { absolute: article.title },
@@ -51,14 +59,32 @@ export async function generateMetadata({ params }) {
 export default async function ArticlePage({ params }) {
   const { slug } = await params;
   const article = await blog.getArticleBySlug(slug);
-  if (!article || !article.published) {
+  if (!article) {
     notFound();
   }
 
-  // content_html already carries the article's <h1> and its JSON-LD <script>
-  // tags, so this page adds neither.
+  const pagePath = `${BLOG_BASE_PATH}/${article.slug}`;
+  const structuredData = [
+    buildArticleSchema({
+      pagePath,
+      headline: article.title,
+      description: article.meta_description,
+      image: article.hero_image_url || undefined,
+      datePublished: article.published_at,
+      dateModified: article.updated_at,
+      keywords: article.keywords
+    }),
+    buildBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Blog", path: BLOG_BASE_PATH },
+      { name: article.title, path: pagePath }
+    ]),
+    article.faq.length > 0 ? buildFaqSchema(article.faq) : null
+  ];
+
   return (
     <main>
+      <SeoJsonLd data={structuredData} />
       <section className="section">
         <div className="container blog-article">
           <Link href={BLOG_BASE_PATH} className="blog-back-link">
@@ -69,6 +95,20 @@ export default async function ArticlePage({ params }) {
             <time dateTime={article.published_at} className="blog-article-date">
               {formatDate(article.published_at)}
             </time>
+
+            <div className="blog-content">
+              <h1>{article.title}</h1>
+              {article.hero_image_url ? (
+                <p>
+                  <img
+                    src={article.hero_image_url}
+                    alt={article.hero_image_alt || ""}
+                    decoding="async"
+                    fetchPriority="high"
+                  />
+                </p>
+              ) : null}
+            </div>
 
             <div
               className="blog-content"
