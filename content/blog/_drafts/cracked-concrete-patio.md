@@ -25,11 +25,11 @@ If you would rather have someone look at it, you can text us a photo of the crac
 
 ## Why concrete patios crack
 
-Almost every concrete slab cracks eventually. As concrete cures, water leaves the mix and the slab shrinks. [The Portland Cement Association says restraint of that shrinkage is the most common cause of cracking in concrete](https://www.cement.org/learn/concrete-technology/concrete-construction/contraction-control-joints-in-concrete-flatwork), and it is built into slabs that are poured in one continuous piece. In other words, a crack does not always mean a bad pour.
+Almost every concrete slab cracks eventually. As concrete cures, water leaves the mix and the slab shrinks. The Portland Cement Association says restraint of that shrinkage is the most common cause of cracking in concrete, and it is built into slabs that are poured in one continuous piece. In other words, a crack does not always mean a bad pour.
 
 ### Shrinkage cracks
 
-These show up in the first weeks or months. They are thin, often straight, and they usually do not move. Contractors cut or tool control joints into a patio to give the concrete a planned weak line. [Control joints do not prevent cracking; they make the crack happen in a straight line under the joint](https://www.cement.org/learn/concrete-technology/concrete-construction/contraction-control-joints-in-concrete-flatwork) instead of wandering across the surface. If your patio has cracks that sit right along its joints, that is the system working.
+These show up in the first weeks or months. They are thin, often straight, and they usually do not move. Contractors cut or tool control joints into a patio to give the concrete a planned weak line. Control joints do not prevent cracking; they make the crack happen in a straight line under the joint instead of wandering across the surface. If your patio has cracks that sit right along its joints, that is the system working.
 
 ### Freeze and thaw
 
@@ -168,4 +168,4 @@ If one or two sections are cracked and the rest is level, replacing or repairing
 ## Sources
 
 - [Should I Repair or Replace My Concrete Patio?, Angi](https://angi.com/articles/repair-or-replace-concrete-patio.htm)
-- [Contraction/Control Joints in Concrete Flatwork, Portland Cement Association](https://www.cement.org/learn/concrete-technology/concrete-construction/contraction-control-joints-in-concrete-flatwork)
+- Contraction/Control Joints in Concrete Flatwork, Portland Cement Association
